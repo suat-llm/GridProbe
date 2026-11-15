@@ -1,0 +1,99 @@
+{
+  "attn_implementation": "sdpa",
+  "batch_size": 1,
+  "chat_template_sha256": "36e042fe45641f067b1f2381fcc8955d10d956a3ed333ecdf7f7eb0916f68956",
+  "checkpoint_generation_config": {
+    "bos_token_id": 151643,
+    "do_sample": true,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "pad_token_id": 151643,
+    "repetition_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "transformers_version": "4.56.0"
+  },
+  "checkpoint_metadata_hashes": {
+    "chat_template.json": "7dc0b863a3cf9320e063574e0adb1382a22a089f1eeb8bfbe33cc69c5c2cc1e5",
+    "config.json": "5cd452860dc1e9c29dd71cc3cef7f39b338b7a40793f7a260655c2d3568f3661",
+    "generation_config.json": "fe72e86576da6dc6886b1083d9216296dcfa085e7a86feb3c8888a1faa52e656",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer_config.json": "7b501e639b4d107a23effbe30390ee33d553f722467f7ac8e2744d7ff5d3a7d5"
+  },
+  "concurrency": 1,
+  "device_map": "balanced",
+  "device_uuids": [
+    "GPU-b595576f-b20e-d597-db0f-cb2435126091",
+    "GPU-592831fa-46dc-3566-b3dd-e2a8309a61a9"
+  ],
+  "dtype": "bfloat16",
+  "environment": {
+    "Pillow": "11.3.0",
+    "accelerate": "1.12.0",
+    "numpy": "2.2.6",
+    "torch": "2.8.0",
+    "transformers": "4.57.6"
+  },
+  "extra_system_message": null,
+  "fingerprint": "5e7f30dd96a70c1a71424856087dc74a5db24f44b4b74bd3f0fe3746fdfad8c1",
+  "generation": {
+    "do_sample": true,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "max_new_tokens": 16384,
+    "num_beams": 1,
+    "pad_token_id": 151643,
+    "repetition_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95,
+    "use_cache": true
+  },
+  "image_processing": {
+    "config": {
+      "image_mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "image_processor_type": "Qwen2VLImageProcessorFast",
+      "image_std": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "merge_size": 2,
+      "patch_size": 16,
+      "processor_class": "Qwen3VLProcessor",
+      "size": {
+        "longest_edge": 16777216,
+        "shortest_edge": 65536
+      },
+      "temporal_patch_size": 2
+    },
+    "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "source": "verified snapshot preprocessor_config.json"
+  },
+  "local_files_only": true,
+  "max_memory": {
+    "0": "20GiB",
+    "1": "20GiB"
+  },
+  "model_id": "Qwen/Qwen3-VL-8B-Thinking",
+  "model_path": "/path/to/sokostate-bench/models/Qwen--Qwen3-VL-8B-Thinking/92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b",
+  "physical_gpu_indices": [
+    0,
+    1
+  ],
+  "python_version": "3.10.12",
+  "quantization": null,
+  "readiness": "VERIFIED",
+  "revision": "92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b",
+  "timeout_seconds": 7200,
+  "verified_at": "2026-10-16T00:52:52.858338+00:00"
+}

@@ -1,0 +1,23 @@
+{
+  "automatic_dispatch": false,
+  "compatibility_is_formal": false,
+  "experiments": [
+    "E0",
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+  ],
+  "formal_inputs": 5085,
+  "input_groups": [
+    "E0",
+    "E12",
+    "E3",
+    "E4"
+  ],
+  "scope_id": "sokostate-e0-e4-v1",
+  "shared_outputs": {
+    "E1": "E12",
+    "E2": "E12"
+  }
+}

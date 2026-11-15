@@ -1,0 +1,6 @@
+{
+  "allowed_tasks": [],
+  "execution_policy": "Existing E12 run is retained at its frozen location. No duplicate dispatch from this release.",
+  "protocol_id": "sokostate-v06-integrated-1",
+  "runtime_enabled": false
+}

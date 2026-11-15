@@ -1,0 +1,27 @@
+{
+ "purpose": "P0 smoke test sample (5 items); not a formal subset",
+ "task": "E0",
+ "rule": "per slot: first item in file order with the given condition and size/type/length, distinct boards, not MD5 stability-selected, not saved by the legacy E12 run",
+ "items": [
+  {
+   "task": "E0",
+   "sample_id": "HTML06E0B0001C01__img_warehouse_line"
+  },
+  {
+   "task": "E0",
+   "sample_id": "HTML06E0B0076C01__img_flat_noline"
+  },
+  {
+   "task": "E0",
+   "sample_id": "HTML06E0B0151C01__img_warehouse_noline"
+  },
+  {
+   "task": "E0",
+   "sample_id": "HTML06E0B0002C01__text"
+  },
+  {
+   "task": "E0",
+   "sample_id": "HTML06E0B0152C01__text"
+  }
+ ]
+}

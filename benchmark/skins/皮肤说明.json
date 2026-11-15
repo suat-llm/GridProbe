@@ -1,0 +1,7 @@
+{
+ "flat": "Dark navy cells are walls, cream cells are floor, red rings are goals, orange crates marked with an X are boxes, and the blue figure is the player. A red ring drawn around a box or the player means it is standing on a goal.",
+ "warehouse": "Red-brown brick cells are walls, beige plank cells are floor, red rings are goals, orange crates marked with an X are boxes, and the blue figure is the player. A red ring drawn around a box or the player means it is standing on a goal.",
+ "blueprint": "Dark blue hatched cells are walls, pale blue cells are floor, red rings are goals, orange crates marked with an X are boxes, and the blue figure is the player. A red ring drawn around a box or the player means it is standing on a goal.",
+ "pixel": "Dark green cells with light squares are walls, pale green cells are floor, red rings are goals, orange crates marked with an X are boxes, and the blue figure with a square head is the player. A red ring drawn around a box or the player means it is standing on a goal.",
+ "garden": "Green hedge cells are walls, sand-colored cells are floor, purple diamonds are goals, gray-blue metal crates are boxes, and the red figure is the player. A purple diamond drawn around a box or the player means it is standing on a goal."
+}
