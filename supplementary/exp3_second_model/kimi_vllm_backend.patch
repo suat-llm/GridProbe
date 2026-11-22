@@ -1,0 +1,36 @@
+--- a/runtime/vllm_backend.py
++++ b/runtime/vllm_backend.py
+@@ -69,13 +69,13 @@
+             if sha(relative_file(Path(cfg['model_path']), name)) != digest:
+                 raise ValueError('MODEL_METADATA_CHANGED:' + name)
+         import transformers, vllm
+-        local = dict(local_files_only=True, trust_remote_code=False)
++        local = dict(local_files_only=True, trust_remote_code=bool(cfg.get('trust_remote_code', False)))  # gp1118 kimi patch
+         self.text_only = cfg['model_role'] == 'pure_text'
+         self.processor = (transformers.AutoTokenizer if self.text_only else transformers.AutoProcessor).from_pretrained(cfg['model_path'], **local)
+         self.hf_config = transformers.AutoConfig.from_pretrained(cfg['model_path'], **local)
+         if getattr(self.hf_config, 'quantization_config', None):
+             raise ValueError('QUANTIZATION_NOT_AUTHORIZED')
+-        engine = dict(model=cfg['model_path'], tokenizer=cfg['model_path'], dtype='bfloat16', trust_remote_code=False, seed=0,
++        engine = dict(model=cfg['model_path'], tokenizer=cfg['model_path'], dtype='bfloat16', trust_remote_code=bool(cfg.get('trust_remote_code', False)), seed=0,
+                       tensor_parallel_size=int(cfg.get('tensor_parallel_size', 1)), max_model_len=int(cfg['max_model_len']),
+                       gpu_memory_utilization=float(cfg.get('gpu_memory_utilization', 0.9)), generation_config='auto')
+         if not self.text_only:
+@@ -118,9 +118,14 @@
+                 hf_length = len(self.processor(text, add_special_tokens=False)['input_ids'])
+                 meta = dict(visual_tokens=0, processed_image_sizes=[], image_grid_thw=[])
+             else:
+-                inputs = self.processor.apply_chat_template(hf_messages, tokenize=True, return_dict=True, return_tensors='pt',
+-                                                            add_generation_prompt=True, **kwargs)
+-                hf_length = int(inputs['input_ids'].shape[-1]); meta = generic_image_metadata(inputs, self.processor, self.hf_config)
++                try:
++                    inputs = self.processor.apply_chat_template(hf_messages, tokenize=True, return_dict=True, return_tensors='pt',
++                                                                add_generation_prompt=True, **kwargs)
++                except (ValueError, TypeError):   # gp1118 kimi patch 2: remote processor rejects nested image lists
++                    inputs = self.processor(text=[text], images=images or None, return_tensors='pt')
++                hf_length = int(inputs['input_ids'].shape[-1])
++                try: meta = generic_image_metadata(inputs, self.processor, self.hf_config)
++                except Exception as e: meta = dict(visual_tokens=None, processed_image_sizes=None, image_grid_thw=None, image_metadata_error=str(e)[:200])
+             seed = sample_seed(stage, q['base_case_id'], repeat, task=q['task'])
+             args = sampling_args(cfg, q, seed)
+             conversations.append(conversation); params.append(SamplingParams(**args))

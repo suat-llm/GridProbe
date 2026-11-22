@@ -72,6 +72,7 @@ GridProbe/
 ├── heldout_skin/         held-out-skin generalisation set
 ├── external/             adapters for external benchmarks (VSP, general VQA)
 ├── analysis/             paired, board-clustered bootstrap comparisons; per-level and token statistics
+├── supplementary/        supplementary experiments: new skins, maze-dataset, VSP blocks, second model, R2-E0, P1 format
 └── assets/               figures used in this README
 ```
 

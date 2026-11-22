@@ -1,0 +1,4 @@
+{
+ "meadow": "Light green hedge blocks are walls, brown soil cells are floor, black holes with a cyan rim are goals, gray stone blocks are boxes, and the blue block-shaped figure is the player. A black hole with a cyan rim drawn around a box or the player means it is standing on a goal.",
+ "bluebrick": "Light gray stone blocks are walls, blue brick cells are floor, lime-green discs are goals, yellow crates marked with a green X are boxes, and the figure with an orange hard hat is the player. A lime-green disc drawn around a box or the player means it is standing on a goal."
+}
