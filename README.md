@@ -10,7 +10,7 @@
 [![Data](https://img.shields.io/badge/Data-to%20be%20released-lightgrey)](#data-model-outputs-and-checkpoints)
 [![Checkpoints](https://img.shields.io/badge/Checkpoints-to%20be%20released-lightgrey)](#data-model-outputs-and-checkpoints)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)](#installation)
-[![License](https://img.shields.io/badge/License-to%20be%20announced-lightgrey)](#license)
+[![Code: MIT](https://img.shields.io/badge/Code-MIT-blue)](LICENSE) [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
 
 <img src="assets/fig-teaser.svg" width="88%" alt="Teaser figure (to be released)">
 
@@ -218,7 +218,9 @@ All comparisons use paired tests on the same levels. Confidence intervals come f
 
 ## License
 
-To be announced. The bundled DejaVu fonts (`benchmark/skins/字体/`) are under the DejaVu/Bitstream Vera font license.
+- **Code**: [MIT](LICENSE).
+- **Data and images** (benchmark items and answers, fine-tuning data, tile images, figures): [CC BY 4.0](LICENSE-DATA). Please cite the paper when you use them.
+- **Third-party material**: the VSP prompt strings (MIT, UCSB ML&NLP Group) and the bundled DejaVu fonts (`benchmark/skins/字体/`, DejaVu/Bitstream Vera font license) keep their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Acknowledgements
 
