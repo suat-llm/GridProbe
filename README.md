@@ -12,7 +12,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)](#installation)
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-blue)](LICENSE) [![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey)](LICENSE-DATA)
 
-<img src="assets/fig-teaser.svg" width="88%" alt="Teaser figure (to be released)">
+<img src="assets/fig-overview.png" width="96%" alt="Overview of GridProbe: (a) benchmark with probes P1-P4 and the main task, (b) stage-wise diagnosis, (c) fine-tuning validation">
 
 </div>
 
@@ -46,8 +46,6 @@
 | **M0 / M12 / M3 / M4** | Maze versions of E0 / E1+E2 / E3 / E4 | transfer to a second game | to be released |
 
 Input conditions: `img_{warehouse,flat}_{line,noline}[_ruler]` (image), `text`, `text_ruler`; held-out skins `blueprint`, `pixel`, `garden`.
-
-<p align="center"><img src="assets/fig-tasks.svg" width="88%" alt="Task overview (to be released)"></p>
 
 ## Repository structure
 
@@ -135,26 +133,12 @@ Deadlocks are labelled as *corner*, *wall*, *freeze* or *deep*, and only after t
 
 ## Results
 
-> **All numbers are to be released together with the paper.**
+### Main results
 
-### Main results (accuracy %, image / text)
+<p align="center"><img src="assets/fig-main-results.png" width="100%" alt="Probe accuracy and main-task success rate with image and text inputs, Sokoban and maze"></p>
+<p align="center"><sub>Probe accuracy and main-task success rate (%) with image and text inputs on the same boards, Sokoban (top) and maze (bottom). P3: outcome type; P4: final position; + ruler: image with coordinate labels; One-shot: full plan in one response; Interactive: up to K = 3 moves per turn. Bold: best in each group; underlined: second-best open-source model. * four styles pooled; † 6×6 and 8×8 boards; –: not run.</sub></p>
 
-| Model | E0 | E1 | E2 | E3 | E4 | E0+ (K=3) |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| Qwen3-VL-8B-Thinking | TBR | TBR | TBR | TBR | TBR | TBR |
-| Qwen3-VL-8B-Instruct | TBR | TBR | TBR | TBR | TBR | TBR |
-| Qwen3-VL-32B-Instruct | TBR | TBR | TBR | TBR | TBR | TBR |
-| InternVL3.5-8B | TBR | TBR | TBR | TBR | TBR | TBR |
-| MiniCPM-V-4.6 | TBR | TBR | TBR | TBR | TBR | TBR |
-| GPT (API) | TBR | TBR | TBR | TBR | TBR | TBR |
-| Gemini (API) | TBR | TBR | TBR | TBR | TBR | TBR |
-| Qwen3-8B (text only) | — / TBR | — / TBR | — / TBR | — / TBR | — / TBR | — / TBR |
-
-<p align="center"><img src="assets/fig-main-results.svg" width="88%" alt="Main results (to be released)"></p>
-
-### Image vs. text: the perception gap
-
-<p align="center"><img src="assets/fig-image-vs-text.svg" width="88%" alt="Image vs text gap (to be released)"></p>
+The remaining results are to be released together with the paper.
 
 ### Closed-loop play (E0+)
 
@@ -164,7 +148,6 @@ Deadlocks are labelled as *corner*, *wall*, *freeze* or *deep*, and only after t
 | Qwen3-VL-8B-Instruct (image / text) | TBR | TBR | TBR |
 | Other models | TBR | TBR | TBR |
 
-<p align="center"><img src="assets/fig-e0plus.svg" width="88%" alt="E0+ results (to be released)"></p>
 
 ### Second game: Maze
 
@@ -183,8 +166,6 @@ Deadlocks are labelled as *corner*, *wall*, *freeze* or *deep*, and only after t
 | E0-SFT | LM LoRA | full E0 solutions | empty, masked from the loss | TBR | TBR |
 | Instruct variants (A / B / SFT / RL / rule) | LM LoRA (+ merger) | perception / rule items | — | TBR | TBR |
 
-<p align="center"><img src="assets/fig-finetune.svg" width="88%" alt="Fine-tuning study (to be released)"></p>
-<p align="center"><img src="assets/fig-thinking.svg" width="88%" alt="Thinking length (to be released)"></p>
 
 ### External and robustness checks
 
