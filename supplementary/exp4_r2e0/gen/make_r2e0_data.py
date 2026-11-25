@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""make_r2e0_data.py -- gp1118 experiment 4 (advisor answers 2026-11-18): R2-E0 = Read (R2) training with the targets swapped to full
+"""make_r2e0_data.py -- gp1118 experiment 4: R2-E0 = Read (R2) training with the targets swapped to full
 solutions. Copy of ft-v11/e0sft/gen/make_e0sft_data.py with only: base seed 20261118, quotas 20000 train / 1000 val (Read: 20000/1000),
 ALL items image (the LM is frozen, so text items would not train anything), skin warehouse/flat and grid line on/off drawn per item
 from a seeded rng (as the Read data make_sft_data_v12.py: SKINS warehouse/flat, line 50 %; no ruler, E0 has no ruler variant),

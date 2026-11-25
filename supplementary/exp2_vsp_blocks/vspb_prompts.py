@@ -1,4 +1,4 @@
-"""VSP blocks prompts for gp1118 experiment 2 (advisor answers 2026-11-18). Strings are read verbatim from the official
+"""VSP blocks prompts for gp1118 experiment 2. Strings are read verbatim from the official
 repo test.py files (github.com/UCSB-NLP-Chang/Visual-Spatial-Planning @ 6d74d7bb, VSP-main/blocks/<task>/test.py,
 in_context_example_num = 0) with ast (nothing in the repo is executed), and assembled in the official input order:
   task1     [p1, example0.jpg, p2, p3, question, test image]
@@ -7,7 +7,7 @@ in_context_example_num = 0) with ast (nothing in the repo is executed), and asse
 Text mode (our adaptation, as for the VSP maze; the repo ships text states but no text-mode script): the example photo ->
 one bracketed sentence + that example's state in the repo's pure-text format; each test photo -> the item's pure-text state
 (task1/task4 pure_text_rep_input, task-main input_text/output_text). Every other string is unchanged ("photo", "image" kept).
-task1r (P2, advisor: "task1 反过来问"): task1 with the question and answer format reversed (colour -> position); the four edited
+task1r (P2): task1 with the question and answer format reversed (colour -> position); the four edited
 sentences are listed in REVERSE below; everything else is the task1 prompt.
 """
 import ast, os

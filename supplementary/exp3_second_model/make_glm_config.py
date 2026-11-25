@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gp1118 experiment 3: config root formal-config-gp1118-glm for zai-org/GLM-4.1V-9B-Thinking (candidate #1, advisor answers 11-18).
+"""gp1118 experiment 3: config root formal-config-gp1118-glm for zai-org/GLM-4.1V-9B-Thinking (candidate #1).
 Built from the formal Qwen3-VL-8B-Thinking config (same runner, TP2, max_model_len 36864, bf16, thinking budgets E0 32768 / E12,E3 16384 /
 E4 32768 as the Read evaluation) with only the model-specific fields replaced: path/revision, checkpoint metadata hashes, decoding =
 the checkpoint generation_config.json (do_sample, T 0.8, top_p 0.6, top_k 2; repetition_penalty 1.0 = vLLM default, not set there),
@@ -21,7 +21,7 @@ cfg.update(model_id=MID, hf_repo=MID, revision=REV, model_path=str(MP),
            generation=dict(do_sample=True, temperature=gc['temperature'], top_p=gc['top_p'], top_k=gc['top_k'], repetition_penalty=1.0, num_beams=1, use_cache=True),
            generation_source='checkpoint generation_config.json (official sampling: T 0.8, top_p 0.6, top_k 2); repetition_penalty 1.0',
            thinking_close='</think>', max_tokens_by_task={'E4': 32768}, chat_template_kwargs={},
-           gp1118_note='experiment 3 candidate (advisor 11-18): formal Qwen3-VL-8B-Thinking settings (TP2, 36864, bf16, budgets) with GLM checkpoint decoding')
+           gp1118_note='experiment 3 candidate: formal Qwen3-VL-8B-Thinking settings (TP2, 36864, bf16, budgets) with GLM checkpoint decoding')
 cfg.pop('fingerprint', None); cfg.pop('weights_verification', None)
 weights = {p.name: sha(p) for p in sorted(MP.glob('*.safetensors'))}
 cfg['weights_sha256'] = weights
@@ -31,7 +31,7 @@ p = ROOT / 'models/zai-org--GLM-4.1V-9B-Thinking.json'; p.write_text(json.dumps(
 (ROOT / 'models.json').write_text(json.dumps({'models': {MID: dict(confirmed=True, role='vlm', backend='vllm', config='models/zai-org--GLM-4.1V-9B-Thinking.json',
                                                                    family_id='glm', pairing_id='glm-4.1v-9b-thinking')}}, indent=1) + '\n')
 scope = json.loads((R / 'formal-config/run-scope.json').read_text())
-scope.update(purpose='gp1118 experiment 3 (second visually limited model): GLM-4.1V-9B-Thinking screening / confirmation / Read eval (advisor answers 2026-11-18)',
+scope.update(purpose='gp1118 experiment 3 (second visually limited model): GLM-4.1V-9B-Thinking screening / confirmation / Read eval',
              authorized_at=time.strftime('%Y-%m-%d'), runtime_enabled=True, explicit_user_resume=True, offline_passed=True, preflight_passed=True,
              deployment_verified=True, stop_requested=False, user_stop=False, allowed_tasks=['E0', 'E12', 'E3', 'E4'], allowed_models=[MID],
              allowed_gpus=list(range(8)), output_root=str(R / 'gp1118/runs'))

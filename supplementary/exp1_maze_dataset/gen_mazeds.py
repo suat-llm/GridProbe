@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""gp1118 experiment 1 (advisor answers 2026-11-18 深夜版): maze-dataset 9x9 mazes -> boards for M0 / M12 / M3.
+"""gp1118 experiment 1: maze-dataset 9x9 mazes -> boards for M0 / M12 / M3.
 Library: maze-dataset 1.4.2 (muutils 0.8.12). MazeDatasetConfig(grid_n=4, maze_ctor=gen_dfs, default endpoint_kwargs = library
 default random start/end), seed 20261118. Lattice node (r,c) -> board cell (2r+2, 2c+2) 1-based; walls occupy cells; 9x9 incl. border.
 The first 150 mazes (library order) with start != end and a unique layout are kept; shortest path L is NOT controlled.
   M0  150 boards: player = library start, exit = library end, cap = 3L (paper maze rule); reference = BFS shortest path.
   M12 the first 60 M0 boards x 2 dots = 120 dots, 30 per class (wall/floor/exit/player), class pairs 6 x 10 boards.
       Wall and floor dots only on interior mixed-parity cells ((r+c) odd, 2<=r,c<=8): (odd,odd) cells are always wall and
-      (even,even) cells always floor in this format, so a dot there would give the answer away (advisor item 2).
+      (even,even) cells always floor in this format, so a dot there would give the answer away.
       Player / exit dots sit on the player / exit cell as usual.
   M3  all 150 boards, one item each, types walk/wall/exit 50 each, actions cycled U/D/L/R (next feasible action if the
       assigned one is impossible); the player is moved to a random floor cell that gives the required type (exit unchanged).

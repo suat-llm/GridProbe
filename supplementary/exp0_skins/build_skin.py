@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""gp1118 step 0 (advisor answers 11-18, "换皮肤"): Sokoban skin-only control. The formal items re-rendered in two new skins
-(meadow, bluebrick; tiles cut from the advisor's 48-px examples, see tiles/README_gp1118.md):
+"""gp1118 step 0: Sokoban skin-only control. The formal items re-rendered in two new skins
+(meadow, bluebrick; tiles in tiles/, see tiles/README.md):
   E12 img_warehouse_line (240: 120 boards x 2 dots, no ruler) -> img_bluebrick_line, img_meadow_line
   E3  image (300, warehouse + grid line)                         -> image_bluebrick
 Same boards, dots, actions and answers; prompt changes only in the legend sentence (warehouse legend -> new legend from
@@ -52,6 +52,6 @@ for task, (src_cond, targets, nexp) in PLAN.items():
     for x in out_pub: files['data/public/' + x['images'][0]] = sha(DST / 'data/public' / x['images'][0])
 for p in ('shared/prompts.py', 'shared/skin_maker.py', 'skins/皮肤说明.json'): files[p] = sha(DST / p)
 fz = dict(files=files, fingerprint=hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest(), protocol_id=out_pub[0]['protocol_id'],
-          scope_id='gp1118-skin', created_by='gp1118 step 0 skin-only control (advisor answers 2026-11-18)', checks=chk)
+          scope_id='gp1118-skin', created_by='gp1118 step 0 skin-only control', checks=chk)
 (DST / 'manifests/input-freeze-gp1118-skin.json').write_text(json.dumps(fz, ensure_ascii=False, indent=1) + '\n')
 print(json.dumps(chk), 'freeze files', len(files))

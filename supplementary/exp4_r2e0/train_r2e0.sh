@@ -1,5 +1,5 @@
 #!/bin/bash
-# gp1118 experiment 4 R2-E0 (advisor answers 2026-11-18): byte copy of ft-v11/train_r2.sh (Read = R2) with ONLY the data and the
+# gp1118 experiment 4 R2-E0: byte copy of ft-v11/train_r2.sh (Read = R2) with ONLY the data and the
 # output dir changed: data = gp1118/r2e0/data (make_r2e0_data.py: 20000 train / 1000 val E0 image items, target = empty think + solver
 # solution JSON; empty think excluded from the loss as in R2). Everything else (ViT LoRA r16 + merger/deepstack, LM frozen, lr, batch 32,
 # 1 epoch, seed 2027, max_length 2048, 768 px) identical; the last step is used. Original header follows.

@@ -2,7 +2,7 @@
 """Score VSP blocks outputs (gp1118 experiment 2). usage: vspb_score.py RUNS_DIR OUT_DIR [--selftest]
 Answer text: thinking models -> text after the last '</think>' (no '</think>' = thinking never closed = no answer), except configs
 with final_is_whole_output (InternVL: '<think>...</think>' stripped if present, else the whole output). Then the text after the LAST
-'<Output>' (advisor: the first one is often an echo of the prompt), parsed with the official eval.py rules:
+'<Output>' (the first one is often an echo of the prompt), parsed with the official eval.py rules:
   task1 (P1): first line after <Output>, quotes/dots/'*' removed, == colour (case-insensitive)      [task1/eval.py clear_answer]
   task1r (P2): 'stack <s>, level <l>' (first match after <Output>) == gold position
   task4 (P3/P4): text after <Output> with quotes, newlines and dots removed, lower-cased, must be exactly 'yes' or 'no'  [task4/eval.py]

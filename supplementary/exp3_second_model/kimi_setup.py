@@ -41,7 +41,7 @@ cfg.update(model_id=MID, hf_repo=MID, revision=REV, model_path=str(MP), trust_re
            checkpoint_generation_config=gc, generation=dict(do_sample=True, temperature=gc['temperature'], top_p=1.0, top_k=-1, repetition_penalty=1.0, num_beams=1, use_cache=True),
            generation_source='checkpoint generation_config.json (do_sample, T 0.6; no top_p/top_k fields)', thinking_close='◁/think▷',
            weights_sha256={p.name: sha(p) for p in sorted(MP.glob('*.safetensors'))},
-           gp1118_note='exp 3 candidate #2 (advisor 11-18): formal Thinking settings (TP2, 36864, budgets), Kimi checkpoint decoding, trust_remote_code for its processor')
+           gp1118_note='exp 3 candidate #2: formal Thinking settings (TP2, 36864, budgets), Kimi checkpoint decoding, trust_remote_code for its processor')
 cfg['fingerprint'] = hashlib.sha256(json.dumps(cfg, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
 fam = dict(confirmed=True, role='vlm', backend='vllm', config='models/' + MF, family_id='kimi', pairing_id='kimi-vl-a3b-thinking')
 for root, src_scope, tasks in (('formal-config-gp1118-kimi', 'formal-config-gp1118-glm', ['E0', 'E12', 'E3', 'E4']),

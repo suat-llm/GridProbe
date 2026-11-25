@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """gp1118 exp 1 summary (maze-dataset 9x9): per-model P1/P2 (M12), P3 (M3 text), single-turn M0 by shortest-path group, visual costs
-(text - image, paired on the same dot / board), +Read - base paired differences, and the advisor's verdict rule:
+(text - image, paired on the same dot / board), +Read - base paired differences, and the verdict rule:
   rule-limited  = P3 text type accuracy CI lower bound <= 66.7 %;
   visual-limited = (P1 or P2 visual cost significantly > 0) AND single-turn visual cost significantly > 0;  else planning-limited.
 Bootstrap 10,000 over boards, seed 20261015. Writes results/exp1_summary.json and prints the tables."""

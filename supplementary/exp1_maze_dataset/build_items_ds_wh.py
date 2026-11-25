@@ -1,6 +1,6 @@
-"""build_items_ds_wh.py: diagnostic copy (gp1118 exp 1, advisor '如果新迷宫上 +Read 没有明显提升，再用主贴图跑'): the same 150 M0 boards, condition img_warehouse_line only (paper maze skin + legend).
+"""build_items_ds_wh.py: diagnostic copy (gp1118 exp 1: if +Read gives no clear gain on the new mazes, rerun them in the main skin): the same 150 M0 boards, condition img_warehouse_line only (paper maze skin + legend).
 build_items_ds.py -- gp1118 experiment 1: maze-dataset 9x9 items. Copy of maze-v11/build_items.py with only these changes:
-  boards from gen_mazeds.py (data/boards_M{0,12,3}.jsonl); skin meadow + grid line (legend below, advisor 11-18); conditions
+  boards from gen_mazeds.py (data/boards_M{0,12,3}.jsonl); skin meadow + grid line (legend below); conditions
   M0 img_meadow_line/text, M12 img_meadow_line/img_meadow_line_ruler/text, M3 text; no M4.
 Original docstring follows.
 build_items.py -- M_maze items (prompts, images, gold answers) in the exact SokoState v11 runner format.
@@ -89,7 +89,7 @@ def soko_prompt(P, SK, SM, task, rows, cond, extra):
 
 
 def conditions(task):
-    """gp1118: meadow + grid line images (advisor 11-18); text without ruler; P3 text only."""
+    """gp1118: meadow + grid line images; text without ruler; P3 text only."""
     if task == 'M12': return [('img_meadow_line', 'meadow', True, False), ('img_meadow_line_ruler', 'meadow', True, True), ('text', None, None, False)]
     if task == 'M0': return [('img_warehouse_line', 'warehouse', True, False)]
     return [('text', None, None, False)]

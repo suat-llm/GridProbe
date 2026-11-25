@@ -1,4 +1,4 @@
-"""Item list for gp1118 experiment 2 (advisor answers 2026-11-18, table "按环节重新对应"):
+"""Item list for gp1118 experiment 2 (per-stage mapping):
   P1  task1  levels 3/4/5, ids 0-49 each (150)            answer = colour (annotation.txt)
   P2  task1r the same 150, reversed: "Where is the <answer colour> block?" -> stack/level of the task1 question
   P3  task4  level 1, ids 0-99 (100; 50 legal / 50 illegal by annotation.txt)

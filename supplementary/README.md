@@ -17,6 +17,8 @@ Everything here runs on top of `benchmark/` (runner, scorer, renderer), `maze/` 
 
 ## Setup
 
+From the repository root:
+
 ```bash
 pip install -r benchmark/requirements.txt vllm   # as in the main README
 pip install maze-dataset==1.4.2                    # exp1 only (we used muutils 0.8.12)
@@ -24,18 +26,20 @@ pip install ms-swift                               # exp3 / exp4 training (see f
 export GP_WORK=/path/to/work                       # work root: item copies, configs, runs and checkpoints go under $GP_WORK
 ```
 
-The scripts keep the layout we used on our servers, relative to `$GP_WORK`:
+Everything is built from this repository; nothing is downloaded except models and the external benchmarks named below. The scripts expect this layout under `$GP_WORK`:
 
-- `code-v11/` is a copy of `benchmark/` with the formal items built (`python bench.py build` inside it).
+- `code-v11/` is a copy of `benchmark/` with the formal items built (`python bench.py build` inside it); `code-v11e/` is the E0+ copy (see `e0plus/`).
+- `maze-v11/code/` is a copy of `benchmark/` with `maze/benchmark_overrides/` copied over it and the paper-maze items built with `maze/gen_boards.py` and `maze/build_items.py`.
 - Each experiment builds its items into its own copy of `benchmark/` under `$GP_WORK/gp1118/<exp>/code` (for example `gp1118/skin/code`), so the formal items are never changed.
-- `formal-config*/` are the model and decoding config roots (`benchmark/configs`, `finetune/make_configs_v12.py`); the `exp*/make_*config*.py` scripts derive the new ones from them.
+- `formal-config*/` are the model and decoding config roots written by the main repository: `formal-config` (`benchmark/configs`), `formal-config-v12-ft` (`finetune/make_configs_v12.py`), `formal-config-maze-v11` and `-maze-v11-ft` (`maze/make_config_maze*.py`), `formal-config-v17-r2-e0plus` (`e0plus/r2/setup_r2e0plus.py`). The `exp*/make_*config*.py` scripts derive the new ones from them.
+- `v11-genqa/data/` holds MMStar in the runner format (`external/genqa/convert_data.py`), for `exp3_second_model/run_genqa_kimi.py`.
 - Runs go to `$GP_WORK/gp1118/runs/<run-id>/` (`raw/*.json` plus `run-manifest.json`).
 
 Every builder checks itself against the formal items (same boards and answers; only the intended part of the prompt or image changes) and writes an input-freeze manifest with file hashes.
 
 ## Running
 
-Each step below is: build the items, run the evaluations with `common/run_eval.sh` (or the experiment's own runner), then score.
+Run the commands from `supplementary/`. Each step below is: build the items, run the evaluations with `common/run_eval.sh` (or the experiment's own runner), then score.
 
 ```bash
 # score any runs: accuracy with 95% CI (board-clustered bootstrap, 10,000 resamples, seed 20261015), paired B - A, per-item CSV
@@ -78,18 +82,26 @@ API keys are read from the environment file you pass; nothing is written to disk
 
 **3 · Second model (Kimi-VL-A3B-Thinking-2506).**
 
-1. Make the code copies, apply the runner patch to each, and write the base Kimi configs. The copies are `gp1118/kimi/code` (copy of `code-v11`), `gp1118/kimi/mazecode` (with the maze overrides) and `gp1118/kimi/code-e0p`.
+1. Write the GLM configs (the Kimi configs start from them), then prepare Kimi:
 
    ```bash
-   for d in code mazecode code-e0p; do patch -p1 -d $GP_WORK/gp1118/kimi/$d < exp3_second_model/kimi_vllm_backend.patch; done
-   python exp3_second_model/kimi_server_setup.py
+   python exp3_second_model/make_glm_config.py; python exp3_second_model/setup_glm_e0plus.py
+   bash exp3_second_model/kimi_prepare.sh
    ```
 
-   The setup script uses the formal Thinking settings (TP2, same token budgets) and Kimi's own decoding (temperature 0.6). `kimi_cfg_variant.py` derives the configs for the trained model later.
+   `kimi_prepare.sh` downloads Kimi-VL-A3B-Thinking-2506 at the pinned revision, makes the training copy of the checkpoint (`gp1118/kimi/train-model`) and an untouched base copy (`train-model-orig`), makes the three benchmark copies `gp1118/kimi/{code,code-e0p,mazecode}` with the runner patch applied, writes the maze input freeze for the patched copy (`input-freeze-maze-v11-kimi.json`), and writes the base config roots (`formal-config-gp1118-kimi`, `-kimi-base`, `-kimi-base-maze`). The setup uses the formal Thinking settings (TP2, same token budgets) and Kimi's own decoding (temperature 0.6). `kimi_cfg_variant.py` derives the configs for the trained model later.
 
    The patch makes two changes to `runtime/vllm_backend.py`: `trust_remote_code` is taken from the config, and the metadata check falls back to calling the processor directly when Kimi's processor has no chat template.
 2. Run the pre-training checks with `common/run_eval.sh`, `benchmark/scripts/run_e0plus.py` and `exp3_second_model/run_genqa_kimi.py`.
-3. Read training: same data and recipe as R2 (LM frozen; vision LoRA r16 on `wqkv`, `wo`, `mlp.fc0`, `mlp.fc1`; projector trained; empty think block masked from the loss; 1 epoch, 625 steps, last checkpoint):
+3. Read training data: the R2 data from `finetune/gen` (20,000 train + 1,000 val), put at `gp1118/kimi/r2data`:
+
+   ```bash
+   cp ../finetune/gen/make_sft_data_v11.py $GP_WORK/code-v11/          # it imports from shared/ next to itself
+   (cd $GP_WORK/code-v11 && python -B make_sft_data_v11.py --out $GP_WORK/gp1118/kimi/r2data/data --n_train 20000 --n_val 1000 \
+       --seed 2027 --think_tag --exclude_hashes "$OLDPWD/common/benchmark_layout_hashes.txt")
+   python ../finetune/gen/make_think_dir.py $GP_WORK/gp1118/kimi/r2data/data $GP_WORK/gp1118/kimi/r2data/data-think
+   ```
+4. Read training: same data and recipe as R2 (LM frozen; vision LoRA r16 on `wqkv`, `wo`, `mlp.fc0`, `mlp.fc1`; projector trained; empty think block masked from the loss; 1 epoch, 625 steps, last checkpoint):
 
    ```bash
    python exp3_second_model/kimi_train/kimi_train_patch.py; python exp3_second_model/kimi_train/kimi_train_patch2.py
@@ -109,8 +121,10 @@ GLM-4.1V configs: `make_glm_config.py`, `setup_glm_e0plus.py`.
 ```bash
 bash exp4_r2e0/gen/gen_all.sh                       # 20,000 train + 1,000 val image items, targets = solver solutions
 QWEN3VL_8B_THINKING_DIR=<checkpoint> bash exp4_r2e0/train_r2e0.sh 0,1,2,3
-bash exp4_r2e0/r2e0_post.sh 0,1
+bash exp4_r2e0/r2e0_post.sh 0,1                       # merge, configs, eval copies of code-v11 and maze-v11/code, three evals
 ```
+
+Both data generators drop every board whose wall layout appears in the benchmark (E0-E4 and the maze); the list is `common/benchmark_layout_hashes.txt` (walls-only layout hash, one per line).
 
 **6 · P1 text format.**
 

@@ -1,5 +1,4 @@
-"""gp1118 exp 3: Read fine-tuning data for Kimi-VL-A3B-Thinking-2506 = the R2 (Read) data unchanged except the chat format
-(advisor: 同一份 2 万条读盘数据，只按新模型的对话格式改模板):
+"""gp1118 exp 3: Read fine-tuning data for Kimi-VL-A3B-Thinking-2506 = the R2 (Read) data unchanged except the chat format (the same 20,000 board-reading items; only the chat template changes):
   R2 target  '<think>\n\n</think>\n\n' + answer JSON      (Qwen3-VL-Thinking empty-think format)
   Kimi target '◁think▷◁/think▷' + answer JSON              (Kimi-VL-Thinking writes ◁think▷ ... ◁/think▷answer, seen in its outputs)
 User turn (prompt text with <image>) and images unchanged; image paths remapped to $GP_WORK/gp1118/kimi/r2data. The empty think block is

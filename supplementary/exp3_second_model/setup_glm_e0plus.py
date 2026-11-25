@@ -5,7 +5,7 @@ sorted, a=[0::2], b=[1::2] (same split rule as the InternVL rest runs). 32768 to
 import os
 import json, hashlib, shutil, collections
 from pathlib import Path
-R = Path(os.environ.get('GP_WORK', 'work') + ""); src = R/"formal-config-v17-r2-e0plus"; dst = R/"formal-config-gp1118-glm-e0plus"  # src = copy of formal-config-v11-e0plus (absent here); dst = R/"formal-config-gp1118-glm-e0plus"
+R = Path(os.environ.get('GP_WORK', 'work') + ""); src = R/"formal-config-v17-r2-e0plus"; dst = R/"formal-config-gp1118-glm-e0plus"  # src written by e0plus/r2/setup_r2e0plus.py
 M = "zai-org/GLM-4.1V-9B-Thinking"; mf = "zai-org--GLM-4.1V-9B-Thinking.json"
 assert not dst.exists(); dst.mkdir(); (dst/"models").mkdir()
 shutil.copy2(R/"formal-config-gp1118-glm/models"/mf, dst/"models"/mf)
@@ -13,7 +13,7 @@ sha = hashlib.sha256((dst/"models"/mf).read_bytes()).hexdigest()
 fam = json.load(open(R/"formal-config-gp1118-glm/models.json"))["models"][M]
 json.dump({"models": {M: fam}}, open(dst/"models.json", "w"), indent=1)
 s = json.load(open(src/"run-scope.json"))
-s.update(purpose="gp1118 exp 3: GLM-4.1V-9B-Thinking E0-plus K=3 (confirmation step), same code/gate as R2 E0-plus v17 (advisor 11-18)",
+s.update(purpose="gp1118 exp 3: GLM-4.1V-9B-Thinking E0-plus K=3 (confirmation step), same code/gate as R2 E0-plus v17",
          authorized_at="2026-11-18", allowed_models=[M], allowed_gpus=[0,1,2,3,4,5,6,7],
          output_root=str(R/"gp1118/glm/e0plus/runs"), configs={M: {"config": "models/"+mf, "sha256": sha}})
 json.dump(s, open(dst/"run-scope.json", "w"), indent=1)

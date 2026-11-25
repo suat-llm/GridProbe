@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gp1118 experiment 6 (P1 text-format control, advisor list item 6 + answers 11-18): the formal E12 'text' items (240 = 120 boards x 2
+"""gp1118 experiment 6 (P1 text-format control): the formal E12 'text' items (240 = 120 boards x 2
 marks) re-written so that no separate mark layer is needed: the marked cell is written inside the board as [c] (c = the cell's own
 character), every other cell unchanged. Prompt edits (each source sentence must occur exactly once; everything else byte-identical):
   1. mark-layer sentence  -> bracket sentence (NEW_MARK below)
@@ -42,7 +42,7 @@ for p in ('data/public/E12.jsonl', 'data/private/E12-index.jsonl', 'data/private
 wl(DST / 'data/public/E12.jsonl', op); wl(DST / 'data/private/E12-index.jsonl', oi); wl(DST / 'data/private/E12-answers.jsonl', oa)
 files = {p: sha(DST / p) for p in ('data/public/E12.jsonl', 'data/private/E12-index.jsonl', 'data/private/E12-answers.jsonl', 'shared/prompts.py')}
 fz = dict(files=files, fingerprint=hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest(), protocol_id=op[0]['protocol_id'],
-          scope_id='gp1118-p1fmt', created_by='gp1118 experiment 6 P1 text-format control (advisor 2026-11-18)',
+          scope_id='gp1118-p1fmt', created_by='gp1118 experiment 6 P1 text-format control',
           edits=dict(mark_sentence=[OLD_MARK, NEW_MARK], ask=[OLD_ASK, NEW_ASK], removed='Mark layer block'))
 (DST / 'manifests/input-freeze-gp1118-p1fmt.json').write_text(json.dumps(fz, ensure_ascii=False, indent=1) + '\n')
 print('items', len(op)); print(op[0]['prompt'])

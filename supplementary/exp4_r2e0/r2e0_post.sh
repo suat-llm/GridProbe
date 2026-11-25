@@ -5,6 +5,8 @@
 set -eu
 GPUS=$1; R=${GP_WORK:?set GP_WORK}; G=$R/gp1118; D=$G/r2e0; HERE=$(cd "$(dirname "$0")" && pwd); EV=$HERE/../common/run_eval.sh
 REPO=$(cd "$HERE/../.." && pwd)
+# eval copies: Sokoban items (code-v11) and the paper maze (maze-v11/code); runner unchanged
+[ -e $D/code ] || cp -r $R/code-v11 $D/code; [ -e $D/mazecode ] || cp -r $R/maze-v11/code $D/mazecode
 CK=$(ls -d $D/ckpt/checkpoint-* | sort -t- -k2 -n | tail -1); echo "merge $CK"
 [ -e $D/merged ] || CUDA_VISIBLE_DEVICES= swift export --adapters $CK --merge_lora true --output_dir $D/merged --device_map cpu \
   --torch_dtype bfloat16 --use_hf true --safe_serialization true
